@@ -1,0 +1,20 @@
+{%- comment -%}
+  One member card on an order's board (include.m). Its state comes from what
+  is known: a name means revealed, only a codename means the title is known
+  but not who holds it, neither means an unknown seat. status: defeated
+  crosses it out.
+{%- endcomment -%}
+{%- assign oc = include.m -%}
+{%- assign oc_name = oc.name | append: "" | strip -%}
+{%- assign oc_code = oc.codename | append: "" | strip -%}
+{%- if oc_name != "" %}{% assign oc_state = "revealed" %}{% elsif oc_code != "" %}{% assign oc_state = "codename" %}{% else %}{% assign oc_state = "unknown" %}{% endif -%}
+<li class="order-card order-card--{{ oc_state }}{% if oc.status == 'defeated' %} order-card--defeated{% endif %}{% if include.class %} {{ include.class }}{% endif %}">
+  <span class="order-card__art">
+    {%- if oc_state == "revealed" and oc.image %}<img src="{{ oc.image | relative_url }}" alt="" loading="lazy">
+    {%- else %}<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="12"/><path d="M8 64c0-14 11-24 24-24s24 10 24 24z"/></svg>{% if oc_state == "unknown" %}<span class="order-card__q">?</span>{% endif %}{% endif -%}
+  </span>
+  <span class="order-card__name">{% if oc_state == "revealed" %}{% include linked-names.html text=oc_name %}{% elsif oc_state == "codename" %}<em>Name unknown</em>{% else %}<em>Unrevealed</em>{% endif %}</span>
+  {%- if oc_code != "" %}<span class="order-card__code">{{ oc_code }}</span>{% endif %}
+  {%- if oc.clue and oc_state != "revealed" %}<span class="order-card__clue">{{ oc.clue }}</span>{% endif %}
+  {%- if oc.status == "defeated" %}<span class="order-card__fallen">Fallen</span>{% endif %}
+</li>

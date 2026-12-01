@@ -1045,3 +1045,77 @@ button { font: inherit; color: inherit; }
 .prose .race-panel__sub { margin: 1.2rem 0 .6rem; color: var(--ink-2); font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; }
 .race-lineage { padding: .8rem 0 .2rem; border-top: 1px solid var(--line-soft); }
 .race-lineage:target, .race-tabs__panel:target { outline: none; }
+
+/* a hidden order's board (The Hidden Orders), after the Assassin's Creed order screens */
+.order-board {
+  --order-ember: #b5462e;
+  position: relative; margin: 0 0 2rem; padding: 1.4rem 1.2rem 1.6rem; border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(181, 70, 46, .16), transparent 60%), #0a0714;
+  border: 1px solid rgba(181, 70, 46, .35); box-shadow: inset 0 0 60px rgba(0, 0, 0, .6);
+}
+.prose .order-board ul { list-style: none; margin: 0; padding: 0; }
+.prose .order-board li { margin: 0; }
+.prose .order-board li::before { content: none; }
+.order-board__count { margin: 0; text-align: center; font-family: var(--display); color: var(--ink-2); letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; }
+.order-board__count span { color: var(--gilt); font-size: 1.3rem; }
+.order-board__meter { width: min(18rem, 80%); height: 4px; margin: .4rem auto 1.4rem; border-radius: 2px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.order-board__meter span { display: block; height: 100%; background: linear-gradient(90deg, var(--order-ember), var(--gilt)); }
+.prose .order-board__row { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+.prose .order-board__row--leader { margin-bottom: 1.6rem; position: relative; }
+/* the line from the leader down to those beneath */
+.prose .order-board__row--leader::after { content: ""; position: absolute; left: 50%; bottom: -1.6rem; height: 1.6rem; border-left: 2px solid rgba(181, 70, 46, .55); }
+.prose .order-board__row--linked { position: relative; padding-top: .2rem; border-top: 2px solid rgba(181, 70, 46, .55); margin: 0 auto; width: fit-content; max-width: 100%; }
+.order-board__tier { margin-top: 1.8rem; }
+.prose .order-board__label {
+  display: flex; align-items: center; gap: .8rem; margin: 0 0 .9rem; font-size: 1rem;
+  font-family: var(--display); color: var(--gilt); letter-spacing: .1em; text-transform: uppercase;
+}
+.order-board__label::before, .order-board__label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(181, 70, 46, .6), transparent); }
+.order-board__label small { color: var(--ink-3); letter-spacing: 0; }
+.order-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .1rem;
+  width: 8.6rem; padding: .7rem .5rem .6rem; border-radius: 10px;
+  background: linear-gradient(#161026, #0e0a1a); border: 1px solid rgba(239, 205, 151, .28);
+}
+.order-card__art {
+  position: relative; display: grid; place-items: center; width: 4.4rem; height: 4.4rem; margin-bottom: .35rem;
+  border-radius: 50%; overflow: hidden; background: #1d1531; border: 2px solid var(--gilt-dim);
+}
+.order-card__art img { width: 100%; height: 100%; object-fit: cover; }
+.order-card__art svg { width: 78%; height: 78%; margin-top: 22%; fill: #05030a; }
+.order-card__q { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 1.9rem; color: var(--order-ember); text-shadow: 0 0 10px rgba(181, 70, 46, .7); }
+.order-card__name { font-family: var(--display); font-size: .98rem; color: var(--ink); line-height: 1.2; }
+.order-card__name em { color: var(--ink-3); font-style: italic; font-family: var(--text); font-size: .9rem; }
+.order-card__code { color: var(--ember); font-style: italic; font-size: .85rem; line-height: 1.2; }
+.order-card__clue { margin-top: .2rem; color: var(--ink-3); font-size: .8rem; line-height: 1.25; }
+.order-card--revealed .order-card__art { border-color: var(--gilt); box-shadow: 0 0 12px rgba(239, 205, 151, .25); }
+.order-card--codename .order-card__art { border-color: rgba(181, 70, 46, .8); }
+.order-card--unknown { border-style: dashed; border-color: rgba(184, 175, 211, .22); }
+.order-card--unknown .order-card__art { border-color: rgba(184, 175, 211, .25); }
+.order-card--leader { width: 11rem; border: 2px solid var(--gilt); }
+.order-card--leader .order-card__art { width: 6rem; height: 6rem; }
+.order-card--leader .order-card__name { font-size: 1.25rem; color: var(--gilt); }
+.order-card--lieutenant { border-color: var(--gilt-dim); }
+.order-card--defeated { opacity: .6; }
+.order-card--defeated::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top right, transparent calc(50% - 2px), var(--order-ember) calc(50% - 2px), var(--order-ember) calc(50% + 2px), transparent calc(50% + 2px));
+}
+.order-card__fallen { color: var(--order-ember); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.order-board__branches { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; }
+.order-branch { padding: .9rem .6rem 1rem; border-radius: 12px; background: rgba(255, 255, 255, .02); border: 1px solid rgba(181, 70, 46, .3); }
+.prose .order-branch__name { margin: 0 0 .8rem; text-align: center; font-size: 1.02rem; color: var(--gilt); }
+.prose .order-board__column { display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+.order-board__column .order-card { width: 100%; max-width: 13rem; flex-direction: row; text-align: left; gap: .7rem; flex-wrap: wrap; padding: .5rem .7rem; }
+.order-board__column .order-card__art { width: 3rem; height: 3rem; margin: 0; flex: none; }
+.order-board__column .order-card__q { font-size: 1.4rem; }
+.order-board__column .order-card__name, .order-board__column .order-card__code { flex: 1 1 calc(100% - 4rem); }
+.order-board__column .order-card__code { margin-left: 3.7rem; margin-top: -.45rem; }
+.order-beasts { margin-top: 2rem; padding: 1rem; border-radius: 12px; border: 1px dashed rgba(181, 70, 46, .4); background: rgba(181, 70, 46, .05); }
+.prose .order-beasts p { margin: 0 0 .9rem; text-align: center; color: var(--ink-2); font-size: .95rem; }
+.order-card--beast .order-card__art { border-radius: 30% 70% 60% 40% / 50% 40% 60% 50%; }
+@media (max-width: 640px) {
+  .order-board { padding: 1.1rem .6rem 1.2rem; }
+  .order-card { width: 7.4rem; }
+  .order-card--leader { width: 10rem; }
+}

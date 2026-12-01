@@ -1,0 +1,51 @@
+{%- comment -%}
+  An order's board, in the style of the Assassin's Creed order screens: the
+  leader at the top, those beneath them, each tier in a row, then a column for
+  each branch (e.g. a court), and an optional panel of beasts. Reads page.order;
+  see _lore/umbral-courts.md for the fields. A counter shows how many members
+  have been revealed (beasts aren't counted).
+{%- endcomment -%}
+{%- assign ob = page.order -%}
+{%- assign ob_all = ob.lieutenants | default: empty -%}
+{%- for t in ob.tiers %}{% assign ob_all = ob_all | concat: t.members %}{% endfor -%}
+{%- for b in ob.branches %}{% assign ob_all = ob_all | concat: b.members %}{% endfor -%}
+{%- assign ob_total = ob_all.size -%}{%- assign ob_known = 0 -%}
+{%- if ob.leader %}{% assign ob_total = ob_total | plus: 1 %}{% assign ob_ln = ob.leader.name | append: "" | strip %}{% if ob_ln != "" %}{% assign ob_known = ob_known | plus: 1 %}{% endif %}{% endif -%}
+{%- for m in ob_all %}{% assign ob_n = m.name | append: "" | strip %}{% if ob_n != "" %}{% assign ob_known = ob_known | plus: 1 %}{% endif %}{% endfor -%}
+<h2 id="the-order">The order</h2>
+<section class="order-board" aria-label="Members of {{ page.title }}">
+  <p class="order-board__count"><span>{{ ob_known }}</span> of {{ ob_total }} members revealed</p>
+  <div class="order-board__meter" aria-hidden="true"><span style="width: {{ ob_known | times: 100 | divided_by: ob_total }}%"></span></div>
+  {%- if ob.leader %}
+  <ul class="order-board__row order-board__row--leader">{% include order-card.html m=ob.leader class="order-card--leader" %}</ul>
+  {%- endif %}
+  {%- if ob.lieutenants %}
+  <ul class="order-board__row order-board__row--linked">{% for m in ob.lieutenants %}{% include order-card.html m=m class="order-card--lieutenant" %}{% endfor %}</ul>
+  {%- endif %}
+  {%- for t in ob.tiers %}
+  <div class="order-board__tier">
+    <h3 class="order-board__label">{{ t.name }} <small>({{ t.members.size }})</small></h3>
+    <ul class="order-board__row">{% for m in t.members %}{% include order-card.html m=m %}{% endfor %}</ul>
+  </div>
+  {%- endfor %}
+  {%- if ob.branches %}
+  <div class="order-board__tier">
+    <h3 class="order-board__label">{{ ob.branches_title | default: "Branches" }} <small>({{ ob.branches.size }})</small></h3>
+    <div class="order-board__branches">
+      {%- for b in ob.branches %}
+      <section class="order-branch">
+        <h4 class="order-branch__name">{{ b.name }}</h4>
+        <ul class="order-board__column">{% for m in b.members %}{% include order-card.html m=m %}{% endfor %}</ul>
+      </section>
+      {%- endfor %}
+    </div>
+  </div>
+  {%- endif %}
+  {%- if ob.beasts %}
+  <aside class="order-beasts">
+    <h3 class="order-board__label">{{ ob.beasts.name }}</h3>
+    {%- if ob.beasts.about %}<p>{{ ob.beasts.about }}</p>{% endif %}
+    <ul class="order-board__row">{% for m in ob.beasts.members %}{% include order-card.html m=m class="order-card--beast" %}{% endfor %}</ul>
+  </aside>
+  {%- endif %}
+</section>
