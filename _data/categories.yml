@@ -30,9 +30,6 @@ relics:
 races:
   title: "Races"
   url: "/races/"
-orders:
-  title: "The Hidden Orders"
-  url: "/hidden-orders/"
 beastiary:
   title: "Beastiary"
   url: "/beastiary/"
