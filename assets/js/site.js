@@ -491,9 +491,13 @@
         var monthIndex = total % 12;
         var perSeason = cal.months_per_season || 6;
         var seasons = cal.seasons;
-        var seasonAt = function (t) {
-          var shift = Math.floor(t / perSeason) - Math.floor(startTotal / perSeason);
-          return seasons[(((cal.start_season - 1 + shift) % seasons.length) + seasons.length) % seasons.length];
+        // Seasons keep their own count, from the day a known season began.
+        var seasonParts = String(cal.season_start_date || cal.start_date).split("-");
+        var seasonStart = new Date(+seasonParts[0], +seasonParts[1] - 1, +seasonParts[2]);
+        var seasonMs = perSeason * cal.days_per_month * dayMs;
+        var seasonsPassed = Math.floor((Date.now() - seasonStart.getTime()) / seasonMs);
+        var seasonAt = function (n) {
+          return seasons[(((cal.start_season - 1 + n) % seasons.length) + seasons.length) % seasons.length];
         };
         var eraFor = function (y) {
           var found = null;
@@ -501,13 +505,16 @@
           return found;
         };
         var era = eraFor(year);
-        var season = seasonAt(total);
+        var season = seasonAt(seasonsPassed);
         var realDate = function (t) {
-          return new Date(calStart.getTime() + Math.floor((t - startTotal) * cal.days_per_month) * dayMs)
+          // counted in calendar days, so a clock change doesn't shift the date
+          return new Date(+startParts[0], +startParts[1] - 1, +startParts[2] + Math.floor((t - startTotal) * cal.days_per_month))
             .toLocaleDateString(undefined, { month: "long", day: "numeric" });
         };
-        var nextSeasonTotal = (Math.floor(total / perSeason) + 1) * perSeason;
-        var nextSeason = seasonAt(nextSeasonTotal);
+        var nextSeasonDay = new Date(+seasonParts[0], +seasonParts[1] - 1,
+          +seasonParts[2] + Math.floor((seasonsPassed + 1) * perSeason * cal.days_per_month));
+        var nextSeasonTotal = startTotal + Math.floor((nextSeasonDay.getTime() - calStart.getTime()) / dayMs / cal.days_per_month);
+        var nextSeason = seasonAt(seasonsPassed + 1);
         var firstEra = cal.eras[0];
         var eraYear = era ? year - era.start_year + 1
           : ((((year - firstEra.start_year) % cal.years_per_era) + cal.years_per_era) % cal.years_per_era) + 1;
@@ -519,7 +526,8 @@
           "year " + eraYear + " of " + cal.years_per_era + " of the era of " + (era ? era.name : cal.unnamed_era);
         var next = calNow.querySelector("[data-calendar-next]");
         if (next) next.textContent = months[(monthIndex + 1) % 12] + " begins around " + realDate(total + 1) + ". " +
-          nextSeason.name + " (" + nextSeason.kind + ") begins in " + months[nextSeasonTotal % 12] + ", around " + realDate(nextSeasonTotal) + ".";
+          nextSeason.name + " (" + nextSeason.kind + ") begins in " + months[nextSeasonTotal % 12] + ", around " +
+          nextSeasonDay.toLocaleDateString(undefined, { month: "long", day: "numeric" }) + ".";
         if (next) next.hidden = false;
         document.querySelectorAll("[data-calendar] tr[data-month]").forEach(function (r) {
           r.classList.toggle("is-current", +r.dataset.month === monthIndex + 1);
