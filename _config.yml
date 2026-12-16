@@ -24,18 +24,21 @@ current_arc: "Inter-Arc: Remember the Forgotten"
 # The in-world calendar. The Timeline page counts forward from a known date
 # to show the current in-world month, season, year and era.
 calendar:
-  # The known date: on start_date (real life) it was start_month start_year,
-  # in the start_season. start_month: 1 = Janument ... 12 = Decrimar.
-  # start_season: 1 = the first season listed below, 2 = the second, and so on.
-  # To correct the date later, set all four to a day you know.
+  # The known date: on start_date (real life) it was start_month start_year.
+  # start_month: 1 = Janument ... 12 = Decrimar.
+  # To correct the date later, set all three to a day you know.
   start_date: "2026-10-19"
   start_month: 2
   start_year: 751
-  start_season: 1
+  # Seasons keep their own count: on season_start_date (real life) the season
+  # numbered start_season began. start_season: 1 = the first season listed
+  # below, 2 = the second, and so on. To correct the season, set both.
+  season_start_date: "2026-12-14"
+  start_season: 2
   days_per_month: 10.1458   # real days per in-world month (3 in-world years = 1 real year)
 
-  # Each year has two seasons: months 1-6 and months 7-12. The seasons below
-  # take turns in this order, one after another, and then repeat.
+  # Each season lasts as long as 6 in-world months (about 61 real days). The
+  # seasons below take turns in this order, one after another, and then repeat.
   months_per_season: 6
   seasons:
     - name: "Shine"

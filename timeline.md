@@ -54,7 +54,7 @@ Time in Equinox moves about three times faster than real life: a new month begin
 
 ### Seasons and eras
 
-Each year has **two seasons**: one from {{ site.data.calendar[0].month }} to {{ site.data.calendar[5].month }}, and one from {{ site.data.calendar[6].month }} to {{ site.data.calendar[11].month }}. The four seasons take turns in this order, so each one returns every two years:
+Each season lasts as long as {{ site.calendar.months_per_season }} in-world months, about two real months, so a year holds **two seasons**. Seasons keep their own count, so a new season can begin partway through a month. The four seasons take turns in this order, so each one returns every two years:
 
 | Season | Also called |
 | --- | --- |
