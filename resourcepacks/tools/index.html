@@ -53,10 +53,10 @@ function itemModel(model,t,W,H){ const grp=new THREE.Group();
 let TINTMAP=null; function f_tint(t,e){ return Object.values(e.faces).some(f=>f.tintindex===1)?TINTMAP:t; }
 window.render = async (cfg) => {
   const scene=new THREE.Scene(); scene.background=new THREE.Color('#23252d');
-  const W=600,H=760; const cam=new THREE.OrthographicCamera(-W/2/18,W/2/18,H/2/18,-H/2/18,-200,200);
+  const W=600,H=760; const Z=cfg.zoom||18; const cam=new THREE.OrthographicCamera(-W/2/Z,W/2/Z,H/2/Z,-H/2/Z,-200,200);
   const ang=cfg.view==='back'?Math.PI:(cfg.view==='side'?-0.7:0.45);
-  cam.position.set(Math.sin(ang)*-50, 25, Math.cos(ang)*-50); cam.lookAt(0,16.5,0); cam.position.y=25; 
-  cam.lookAt(0,16.5,0);
+  cam.position.set(Math.sin(ang)*-50, 25, Math.cos(ang)*-50); cam.position.y=25+(cfg.ly||16.5)-16.5;
+  cam.lookAt(0,cfg.ly||16.5,0);
   const skin=tex(mannequin()); const P=new THREE.Group(); scene.add(P);
   const S=(a,b,uv,inf,t,w,h)=>skinCube(t,w,h,a,b,uv,inf);
   P.add(S([-4,24,-4],[4,32,4],[0,0,8,8,8],0,skin,64,64)); P.add(S([-4,24,-4],[4,32,4],[32,0,8,8,8],0.5,skin,64,64));
@@ -66,10 +66,10 @@ window.render = async (cfg) => {
   const A=cfg.armor; if(A){
     const hu=tex(await composite(A.hu,A.huDye,cfg.color)), lg=tex(await composite(A.lg,A.lgDye,cfg.color));
     if(!A.helm3d){ P.add(S([-4,24,-4],[4,32,4],[0,0,8,8,8],1,hu,64,32)); }
-    P.add(S([-4,12,-2],[4,24,2],[16,16,8,12,4],1,hu,64,32));
+    if(!cfg.onlyHelm){ P.add(S([-4,12,-2],[4,24,2],[16,16,8,12,4],1,hu,64,32));
     P.add(S([-4,12,-2],[4,24,2],[16,16,8,12,4],0.5,lg,64,32));
     for(const s of [1,-1]){ const parts=[S([4,12,-2],[8,24,2],[40,16,4,12,4],1,hu,64,32),S([0,0,-2],[4,12,2],[0,16,4,12,4],1,hu,64,32),S([0,0,-2],[4,12,2],[0,16,4,12,4],0.5,lg,64,32)];
-      for(const p of parts) P.add(s>0?p:mirrored(p)); }
+      for(const p of parts) P.add(s>0?p:mirrored(p)); } }
     if(A.helm3d){ const base=await loadImg(A.helmTex); const plain=document.createElement('canvas'); plain.width=base.width;plain.height=base.height; plain.getContext('2d').drawImage(base,0,0);
       TINTMAP=tex(await composite(A.helmTex,A.helmTex,cfg.color)); // tinted faces: multiply whole texture
       const hm=itemModel(A.helmModel,tex(plain),base.width,base.height);
