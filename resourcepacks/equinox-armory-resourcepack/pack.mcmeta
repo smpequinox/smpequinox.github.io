@@ -1,0 +1,12 @@
+{
+  "pack": {
+    "description": "Equinox Armory: Voidreaper, Gravewarden & Corsair sets",
+    "pack_format": 55,
+    "supported_formats": [
+      55,
+      99
+    ],
+    "min_format": 55,
+    "max_format": 99
+  }
+}

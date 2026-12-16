@@ -1,0 +1,26 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "equinox:gravewarden"
+      },
+      {
+        "texture": "equinox:gravewarden_cloth",
+        "dyeable": {
+          "color_when_undyed": -10603320
+        }
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "equinox:gravewarden"
+      },
+      {
+        "texture": "equinox:gravewarden_cloth",
+        "dyeable": {
+          "color_when_undyed": -10603320
+        }
+      }
+    ]
+  }
+}

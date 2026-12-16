@@ -1,0 +1,26 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "equinox:voidreaper"
+      },
+      {
+        "texture": "equinox:voidreaper_cloth",
+        "dyeable": {
+          "color_when_undyed": -8762656
+        }
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "equinox:voidreaper"
+      },
+      {
+        "texture": "equinox:voidreaper_cloth",
+        "dyeable": {
+          "color_when_undyed": -8762656
+        }
+      }
+    ]
+  }
+}

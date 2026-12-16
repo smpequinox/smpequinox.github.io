@@ -1,0 +1,12 @@
+{
+  "pack": {
+    "description": "Equinox Armory give functions",
+    "pack_format": 71,
+    "supported_formats": [
+      71,
+      120
+    ],
+    "min_format": 71,
+    "max_format": 120
+  }
+}

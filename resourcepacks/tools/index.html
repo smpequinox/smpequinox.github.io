@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><body style="margin:0;background:#23252d">
+<canvas id="c" width="600" height="760"></canvas>
+<script type="module">
+import * as THREE from './three.js';
+const loadImg = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; });
+function tex(canvas){ const t = new THREE.CanvasTexture(canvas); t.magFilter=t.minFilter=THREE.NearestFilter; t.colorSpace=THREE.SRGBColorSpace; return t; }
+async function composite(baseSrc, dyeSrc, color){
+  const b = await loadImg(baseSrc); const c = document.createElement('canvas'); c.width=b.width; c.height=b.height;
+  const g = c.getContext('2d'); g.drawImage(b,0,0);
+  if (dyeSrc){ const d = await loadImg(dyeSrc); const c2=document.createElement('canvas'); c2.width=d.width;c2.height=d.height;
+    const g2=c2.getContext('2d'); g2.drawImage(d,0,0); const id=g2.getImageData(0,0,d.width,d.height);
+    const r=(color>>16)&255, gg=(color>>8)&255, bb=color&255;
+    for(let i=0;i<id.data.length;i+=4){ id.data[i]=id.data[i]*r/255; id.data[i+1]=id.data[i+1]*gg/255; id.data[i+2]=id.data[i+2]*bb/255; }
+    g2.putImageData(id,0,0); g.drawImage(c2,0,0); }
+  return c;
+}
+function mannequin(){ const c=document.createElement('canvas'); c.width=64;c.height=64; const g=c.getContext('2d');
+  const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+  R(0,0,32,16,'#c58c62'); R(8,0,8,8,'#4a3020'); R(0,8,32,2,'#4a3020'); R(24,8,8,6,'#4a3020');
+  R(9,12,2,1,'#fff'); R(13,12,2,1,'#fff'); R(10,12,1,1,'#334'); R(13,12,1,1,'#334'); R(11,14,2,1,'#8a5a3e');
+  R(16,16,24,16,'#3d7f9a'); R(40,16,16,16,'#3d7f9a'); R(40,28,16,4,'#c58c62'); R(0,16,16,16,'#2c3557'); R(0,28,16,4,'#3a3a3a');
+  return c; }
+const SH={up:1,down:0.5,north:0.85,south:0.85,east:0.7,west:0.7};
+function quad(pos,uv,col,TL,TR,BR,BL,u1,v1,u2,v2,W,H,s){
+  for (const [p,u,v] of [[TL,u1,v1],[BL,u1,v2],[BR,u2,v2],[TL,u1,v1],[BR,u2,v2],[TR,u2,v1]]){ pos.push(...p); uv.push(u/W,1-v/H); col.push(s,s,s);} }
+function meshFrom(faces, t, W, H){ const pos=[],uv=[],col=[];
+  for(const f of faces) quad(pos,uv,col,...f.c,...f.uv,W,H,SH[f.n]);
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  return new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:t,vertexColors:true,alphaTest:0.1,side:THREE.DoubleSide})); }
+// skin-layout cube; entity faces -z, entity right = +x
+function skinCube(t,W,H,[x1,y1,z1],[x2,y2,z2],[u,v,w,h,d],inf=0){
+  x1-=inf;y1-=inf;z1-=inf;x2+=inf;y2+=inf;z2+=inf;
+  const F=[
+   {n:'north',c:[[x2,y2,z1],[x1,y2,z1],[x1,y1,z1],[x2,y1,z1]],uv:[u+d,v+d,u+d+w,v+d+h]},
+   {n:'east',c:[[x2,y2,z2],[x2,y2,z1],[x2,y1,z1],[x2,y1,z2]],uv:[u,v+d,u+d,v+d+h]},
+   {n:'west',c:[[x1,y2,z1],[x1,y2,z2],[x1,y1,z2],[x1,y1,z1]],uv:[u+d+w,v+d,u+2*d+w,v+d+h]},
+   {n:'south',c:[[x1,y2,z2],[x2,y2,z2],[x2,y1,z2],[x1,y1,z2]],uv:[u+2*d+w,v+d,u+2*d+2*w,v+d+h]},
+   {n:'up',c:[[x2,y2,z2],[x1,y2,z2],[x1,y2,z1],[x2,y2,z1]],uv:[u+d,v,u+d+w,v+d]},
+   {n:'down',c:[[x2,y1,z1],[x1,y1,z1],[x1,y1,z2],[x2,y1,z2]],uv:[u+d+w,v,u+d+2*w,v+d]}];
+  return meshFrom(F,t,W,H); }
+function mirrored(m){ const gr=new THREE.Group(); gr.add(m); gr.scale.x=-1; return gr; }
+function itemModel(model,t,W,H){ const grp=new THREE.Group();
+  for(const e of model.elements){ const [x1,y1,z1]=e.from,[x2,y2,z2]=e.to; const F=[];
+    const C={north:[[x2,y2,z1],[x1,y2,z1],[x1,y1,z1],[x2,y1,z1]],south:[[x1,y2,z2],[x2,y2,z2],[x2,y1,z2],[x1,y1,z2]],
+      east:[[x2,y2,z2],[x2,y2,z1],[x2,y1,z1],[x2,y1,z2]],west:[[x1,y2,z1],[x1,y2,z2],[x1,y1,z2],[x1,y1,z1]],
+      up:[[x1,y2,z1],[x2,y2,z1],[x2,y2,z2],[x1,y2,z2]],down:[[x1,y1,z2],[x2,y1,z2],[x2,y1,z1],[x1,y1,z1]]};
+    for(const [n,f] of Object.entries(e.faces)) F.push({n,c:C[n],uv:f.uv.map(q=>q*W/16)});
+    const m=meshFrom(F,f_tint(t,e),W,H);
+    if(e.rotation){ const o=e.rotation.origin; const piv=new THREE.Group(); piv.position.set(...o); m.position.set(-o[0],-o[1],-o[2]);
+      piv.rotation[e.rotation.axis]=THREE.MathUtils.degToRad(e.rotation.angle); piv.add(m); grp.add(piv);} else grp.add(m); }
+  return grp; }
+let TINTMAP=null; function f_tint(t,e){ return Object.values(e.faces).some(f=>f.tintindex===1)?TINTMAP:t; }
+window.render = async (cfg) => {
+  const scene=new THREE.Scene(); scene.background=new THREE.Color('#23252d');
+  const W=600,H=760; const cam=new THREE.OrthographicCamera(-W/2/18,W/2/18,H/2/18,-H/2/18,-200,200);
+  const ang=cfg.view==='back'?Math.PI:(cfg.view==='side'?-0.7:0.45);
+  cam.position.set(Math.sin(ang)*-50, 25, Math.cos(ang)*-50); cam.lookAt(0,16.5,0); cam.position.y=25; 
+  cam.lookAt(0,16.5,0);
+  const skin=tex(mannequin()); const P=new THREE.Group(); scene.add(P);
+  const S=(a,b,uv,inf,t,w,h)=>skinCube(t,w,h,a,b,uv,inf);
+  P.add(S([-4,24,-4],[4,32,4],[0,0,8,8,8],0,skin,64,64)); P.add(S([-4,24,-4],[4,32,4],[32,0,8,8,8],0.5,skin,64,64));
+  P.add(S([-4,12,-2],[4,24,2],[16,16,8,12,4],0,skin,64,64));
+  for(const s of [1,-1]){ const arm=S([4,12,-2],[8,24,2],[40,16,4,12,4],0,skin,64,64), leg=S([0,0,-2],[4,12,2],[0,16,4,12,4],0,skin,64,64);
+    P.add(s>0?arm:mirrored(arm)); P.add(s>0?leg:mirrored(leg)); }
+  const A=cfg.armor; if(A){
+    const hu=tex(await composite(A.hu,A.huDye,cfg.color)), lg=tex(await composite(A.lg,A.lgDye,cfg.color));
+    if(!A.helm3d){ P.add(S([-4,24,-4],[4,32,4],[0,0,8,8,8],1,hu,64,32)); }
+    P.add(S([-4,12,-2],[4,24,2],[16,16,8,12,4],1,hu,64,32));
+    P.add(S([-4,12,-2],[4,24,2],[16,16,8,12,4],0.5,lg,64,32));
+    for(const s of [1,-1]){ const parts=[S([4,12,-2],[8,24,2],[40,16,4,12,4],1,hu,64,32),S([0,0,-2],[4,12,2],[0,16,4,12,4],1,hu,64,32),S([0,0,-2],[4,12,2],[0,16,4,12,4],0.5,lg,64,32)];
+      for(const p of parts) P.add(s>0?p:mirrored(p)); }
+    if(A.helm3d){ const base=await loadImg(A.helmTex); const plain=document.createElement('canvas'); plain.width=base.width;plain.height=base.height; plain.getContext('2d').drawImage(base,0,0);
+      TINTMAP=tex(await composite(A.helmTex,A.helmTex,cfg.color)); // tinted faces: multiply whole texture
+      const hm=itemModel(A.helmModel,tex(plain),base.width,base.height);
+      const g=new THREE.Group(); hm.position.set(-8,-8,-8); g.add(hm); g.position.set(0,28,0); P.add(g); }
+  }
+  const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:false,preserveDrawingBuffer:true}); r.outputColorSpace=THREE.SRGBColorSpace; r.render(scene,cam); return true; };
+window.renderItem = async (cfg) => {
+  const scene=new THREE.Scene(); scene.background=new THREE.Color('#23252d');
+  const cam=new THREE.OrthographicCamera(-30*0.79,30*0.79,30,-30,-200,200); cam.position.set(cfg.ang||0,8,-60); cam.lookAt(0,8,0);
+  const base=await loadImg(cfg.tex); const c=document.createElement('canvas'); c.width=base.width;c.height=base.height;c.getContext('2d').drawImage(base,0,0);
+  TINTMAP=tex(c); const m=itemModel(cfg.model,tex(c),base.width,base.height); const g=new THREE.Group(); m.position.set(-8,-8,-8); g.add(m); g.position.y=8; g.rotation.z=cfg.rz||0; scene.add(g);
+  const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:false,preserveDrawingBuffer:true}); r.outputColorSpace=THREE.SRGBColorSpace; r.render(scene,cam); return true; };
+window.ready=true;
+</script></body></html>

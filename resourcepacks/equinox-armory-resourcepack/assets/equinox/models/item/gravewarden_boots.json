@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "equinox:item/gravewarden_boots",
+    "layer1": "equinox:item/gravewarden_boots_overlay"
+  }
+}

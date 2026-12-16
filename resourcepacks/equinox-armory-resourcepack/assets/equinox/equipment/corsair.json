@@ -1,0 +1,26 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "equinox:corsair"
+      },
+      {
+        "texture": "equinox:corsair_cloth",
+        "dyeable": {
+          "color_when_undyed": -5036498
+        }
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "equinox:corsair"
+      },
+      {
+        "texture": "equinox:corsair_cloth",
+        "dyeable": {
+          "color_when_undyed": -5036498
+        }
+      }
+    ]
+  }
+}

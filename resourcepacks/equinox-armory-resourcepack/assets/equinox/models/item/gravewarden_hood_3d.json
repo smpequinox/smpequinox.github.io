@@ -1,0 +1,465 @@
+{
+  "texture_size": [
+    32,
+    32
+  ],
+  "textures": {
+    "t": "equinox:item/gravewarden_hood_3d",
+    "particle": "equinox:item/gravewarden_hood_3d"
+  },
+  "elements": [
+    {
+      "from": [
+        3.25,
+        3.75,
+        3.5
+      ],
+      "to": [
+        12.75,
+        12.75,
+        12.75
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            4.75,
+            4.5
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            4.625,
+            4.5
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            4.625,
+            4.5
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            4.75,
+            4.625
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        }
+      },
+      "name": "hood"
+    },
+    {
+      "from": [
+        3.0,
+        11.25,
+        2.75
+      ],
+      "to": [
+        13.0,
+        13.0,
+        3.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.0,
+            1.0,
+            6.0,
+            1.875
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "south": {
+          "uv": [
+            1.0,
+            1.0,
+            6.0,
+            1.875
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "east": {
+          "uv": [
+            1.0,
+            1.0,
+            1.5,
+            1.875
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "west": {
+          "uv": [
+            1.0,
+            1.0,
+            1.5,
+            1.875
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "up": {
+          "uv": [
+            1.0,
+            1.0,
+            6.0,
+            1.5
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "down": {
+          "uv": [
+            1.0,
+            1.0,
+            6.0,
+            1.5
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        }
+      },
+      "name": "rim_top"
+    },
+    {
+      "from": [
+        3.0,
+        3.0,
+        2.75
+      ],
+      "to": [
+        4.5,
+        11.25,
+        3.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.0,
+            1.5,
+            2.75,
+            5.625
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "south": {
+          "uv": [
+            2.0,
+            1.5,
+            2.75,
+            5.625
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "east": {
+          "uv": [
+            2.0,
+            1.5,
+            2.5,
+            5.625
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "west": {
+          "uv": [
+            2.0,
+            1.5,
+            2.5,
+            5.625
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "up": {
+          "uv": [
+            2.0,
+            1.5,
+            2.75,
+            2.0
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "down": {
+          "uv": [
+            2.0,
+            1.5,
+            2.75,
+            2.0
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        }
+      },
+      "name": "rim_right"
+    },
+    {
+      "from": [
+        11.5,
+        3.0,
+        2.75
+      ],
+      "to": [
+        13.0,
+        11.25,
+        3.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0,
+            1.5,
+            4.75,
+            5.625
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "south": {
+          "uv": [
+            4.0,
+            1.5,
+            4.75,
+            5.625
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "east": {
+          "uv": [
+            4.0,
+            1.5,
+            4.5,
+            5.625
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "west": {
+          "uv": [
+            4.0,
+            1.5,
+            4.5,
+            5.625
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "up": {
+          "uv": [
+            4.0,
+            1.5,
+            4.75,
+            2.0
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "down": {
+          "uv": [
+            4.0,
+            1.5,
+            4.75,
+            2.0
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        }
+      },
+      "name": "rim_left"
+    },
+    {
+      "from": [
+        4,
+        3.25,
+        3.0
+      ],
+      "to": [
+        12,
+        11.25,
+        3.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            0.0,
+            12.0,
+            4.0
+          ],
+          "texture": "#t"
+        }
+      },
+      "name": "skull"
+    },
+    {
+      "from": [
+        6,
+        11.5,
+        12.75
+      ],
+      "to": [
+        10,
+        13.5,
+        14.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            3.0,
+            4.5,
+            4.0
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "south": {
+          "uv": [
+            2.5,
+            3.0,
+            4.5,
+            4.0
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "east": {
+          "uv": [
+            2.5,
+            3.0,
+            3.25,
+            4.0
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "west": {
+          "uv": [
+            2.5,
+            3.0,
+            3.25,
+            4.0
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "up": {
+          "uv": [
+            2.5,
+            3.0,
+            4.5,
+            3.75
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "down": {
+          "uv": [
+            2.5,
+            3.0,
+            4.5,
+            3.75
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        }
+      },
+      "name": "hood_point"
+    },
+    {
+      "from": [
+        3.25,
+        2.25,
+        7
+      ],
+      "to": [
+        12.75,
+        3.75,
+        12.75
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            0.0,
+            4.0,
+            4.75,
+            4.75
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "east": {
+          "uv": [
+            0.0,
+            4.0,
+            2.875,
+            4.75
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "west": {
+          "uv": [
+            0.0,
+            4.0,
+            2.875,
+            4.75
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "up": {
+          "uv": [
+            0.0,
+            4.0,
+            4.75,
+            6.875
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        },
+        "down": {
+          "uv": [
+            0.0,
+            4.0,
+            4.75,
+            6.875
+          ],
+          "texture": "#t",
+          "tintindex": 1
+        }
+      },
+      "name": "collar"
+    }
+  ],
+  "display": {
+    "head": {
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ]
+    }
+  }
+}

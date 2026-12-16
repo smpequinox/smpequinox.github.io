@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "equinox:item/voidreaper_boots",
+    "layer1": "equinox:item/voidreaper_boots_overlay"
+  }
+}
