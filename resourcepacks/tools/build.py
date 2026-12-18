@@ -16,8 +16,8 @@ DP = os.path.join(ROOT, "equinox-armory-datapack")
 NS = "equinox"
 
 PAL = {
-    # bone
-    "W": "#ebe7dd", "w": "#cac5b9", "b": "#a39e93", "k": "#6f6b64",
+    # plate steel
+    "W": "#e3e6ec", "w": "#b8bdc7", "b": "#8b909b", "k": "#5c606a",
     # darks
     "D": "#3a3844", "d": "#2a2932", "x": "#1c1b22", "X": "#0f0e13", "O": "#121118",
     # steel
@@ -122,24 +122,24 @@ def empty(x, y, w, h):
 def voidreaper():
     CLOTH_BASE[0] = 3  # deeper, moodier cloth than the other sets
     hu, lg = Tex(64, 32), Tex(64, 32)
-    # helmet: hood with a half skull mask (viewer-left = bone, viewer-right = hood)
+    # helmet: hood over a half steel faceplate (viewer-left = steel, viewer-right = hood)
     hu.art(HEAD["front"], [
         "12222221",
-        "WWwW1222",
-        "WwWW2132",
-        "WXXw2xx3",
-        "WXXW3xx3",
-        "wWkW2232",
-        "kwkw3322",
-        "bkbk3443",
+        "WWWw1222",
+        "WwWb2132",
+        "XXXk2xx3",
+        "wWWb3xx3",
+        "WwWk2232",
+        "wkWk3322",
+        "bbbk3443",
     ])
     hu.rect(HEAD["right"], over(cloth(11), lambda x, y, w, h:
-            {1: "Ww", 2: "wW", 3: "Wb", 4: "WW", 5: "kb", 6: "wk", 7: "kb"}.get(y, "  ")[x - 6] if x >= 6 and y >= 1 else None))
+            {1: "WW", 2: "wW", 3: "kX", 4: "wW", 5: "wW", 6: "kw", 7: "kb"}.get(y, "  ")[x - 6] if x >= 6 and y >= 1 else None))
     hu.rect(HEAD["left"], cloth(12))
     hu.rect(HEAD["back"], over(cloth(13), lambda x, y, w, h: "4" if x in (3, 4) and y < 5 else None))
     hu.rect(HEAD["top"], cloth(14, hem=0))
 
-    # chestplate: ribcage tunic with a diagonal drape over the right shoulder
+    # chestplate: segmented steel breastplate with a diagonal drape over the right shoulder
     def body_front(x, y, w, h):
         band = 5 - y // 2  # drape slides left as it goes down
         if y == 10:
@@ -150,34 +150,34 @@ def voidreaper():
             return "4" if x == band + 2 else ("1" if x == band else "3")
         if y == 0:
             return "x"
-        if x in (3, 4):
-            return "b" if y % 2 else "w"
-        return ("W" if x % 2 else "w") if y % 2 else "x"
+        return {1: "W", 2: "w", 0: "k"}[y % 3] if x != 7 else {1: "w", 2: "b", 0: "k"}[y % 3]
     hu.rect(BODY["front"], body_front)
     hu.rect(BODY["back"], over(cloth(21), lambda x, y, w, h: "X" if y == 10 else None))
     hu.rect(BODY["right"], over(cloth(22), lambda x, y, w, h: "X" if y == 10 else None))
     hu.rect(BODY["left"], over(cloth(23), lambda x, y, w, h: "X" if y == 10 else None))
     hu.rect(BODY["top"], cloth(24, hem=0))
-    # arms: cloth sleeve, bone bracer, dark glove
-    bracer = {7: "kkkk", 8: "WwWw", 9: "bWbW", 10: "kbkb", 11: "xxxx"}
+    # arms: cloth sleeve, steel vambrace, dark glove
+    bracer = {7: "kkkk", 8: "WWWb", 9: "wwwk", 10: "bbbk", 11: "xxxx"}
     for f in ("front", "back", "left", "right"):
         hu.rect(ARM[f], over(cloth(30 + len(f), hem=0), lambda x, y, w, h: bracer[y][x] if y in bracer else None))
     hu.rect(ARM["top"], cloth(35, hem=0))
     hu.rect(ARM["bottom"], lambda *a: "x")
     # boots
-    boot = {7: "DDDD", 8: "wWWw", 9: "dDDd", 10: "dddd", 11: "WWwW"}
+    boot = {7: "DDDD", 8: "WWWb", 9: "wwwk", 10: "kkkk", 11: "WWwb"}
     for f in ("front", "back", "left", "right"):
         hu.rect(LEG[f], lambda x, y, w, h, f=f: (boot[y][x] if f == "front" or y not in (8, 11) else ("k" if y == 8 else "X")) if y in boot else ".")
     hu.rect(LEG["bottom"], lambda *a: "X")
 
-    # leggings: cloth trousers with bone ribs on the outer side
+    # leggings: cloth trousers with steel tassets/greaves on the outer side and knee cops
     lg.rect(BODY["front"], lambda x, y, w, h: "." if y < 8 else ("S" if y == 10 and x in (3, 4) else ("X" if y == 10 else cloth(40)(x, y, w, h))))
     for f in ("back", "left", "right"):
         lg.rect(BODY[f], lambda x, y, w, h: "." if y < 8 else ("X" if y == 10 else "3"))
-    for f in ("front", "back", "left"):
+    lg.rect(LEG["front"], over(cloth(46, hem=2), lambda x, y, w, h:
+            {5: "WWWb", 6: "wwbk"}[y][x] if y in (5, 6) else None))
+    for f in ("back", "left"):
         lg.rect(LEG[f], cloth(41 + len(f), hem=2))
     lg.rect(LEG["right"], over(cloth(45, hem=2), lambda x, y, w, h:
-            (("W" if x == 1 else "w") if y % 2 else "x") if 1 <= y <= 8 and x in (1, 2) else None))
+            ({1: "W", 2: "w", 0: "k"}[y % 3] if x < 3 else {1: "w", 2: "b", 0: "k"}[y % 3]) if 1 <= y <= 9 else None))
     lg.rect(LEG["top"], cloth(46, hem=0))
     return hu, lg
 
@@ -191,37 +191,37 @@ def gravewarden():
         if y == 9:
             return "W" if x in (3, 4) else "X"
         if y == 10 and x in (3, 4):
-            return "k"
+            return "b"
         if y == 0 and 2 <= x <= 5:
             return "x"
         c = int(y * 0.75)
         if c <= x <= c + 1 and y < 9:
-            return "k" if y % 3 == 2 else ("W" if x == c else "w")
+            return "k" if y % 3 == 2 else ("S" if y % 3 == 0 and x == c else ("W" if x == c else "w"))
         return None
     hu.rect(BODY["front"], over(cloth(50, hem=1), body_front))
     hu.rect(BODY["back"], over(cloth(51), lambda x, y, w, h:
-            "X" if y == 9 else (("W" if y % 2 == 0 else "k") if x in (3, 4) and y < 9 else None)))
+            "X" if y == 9 else (("w" if (y + x) % 3 else "k") if 7 - int(y * 0.75) <= x <= 8 - int(y * 0.75) and y < 9 else None)))
     for i, f in enumerate(("left", "right")):
         hu.rect(BODY[f], over(cloth(52 + i), lambda x, y, w, h: "X" if y == 9 else None))
     hu.rect(BODY["top"], cloth(54, hem=0))
-    # arms: stepped bone pauldron, robe sleeve, bone wraps
-    paul = {0: "WWWw", 1: "kbkb", 2: "wWWb", 3: "kkkk", 10: "wkwk", 11: "kwkw"}
+    # arms: layered steel pauldron, robe sleeve, steel gauntlets
+    paul = {0: "WWWw", 1: "wwwb", 2: "kkkk", 3: "Wwwb", 4: "kkkk", 9: "kkkk", 10: "WWwb", 11: "wbbk"}
     for f in ("front", "back", "left", "right"):
         hu.rect(ARM[f], over(cloth(60 + len(f), hem=0), lambda x, y, w, h: paul[y][x] if y in paul else None))
     hu.rect(ARM["top"], lambda x, y, w, h: "W" if (x + y) % 3 else "w")
     hu.rect(ARM["bottom"], lambda *a: "k")
-    # bone-plated boots
-    boot = {6: "WWWb", 7: "kkkk", 8: "wWWb", 9: "kkkk", 10: "WWwb", 11: "xxxx"}
+    # steel-plated sabatons
+    boot = {6: "WWWb", 7: "wwwb", 8: "kkkk", 9: "WWwb", 10: "wwbk", 11: "xxxx"}
     for f in ("front", "back", "left", "right"):
         hu.rect(LEG[f], lambda x, y, w, h: boot[y][x] if y in boot else ".")
     hu.rect(LEG["bottom"], lambda *a: "X")
-    # leggings: long robe with bone leg guards on the outside
+    # leggings: long robe with steel greaves on the outside
     for i, f in enumerate(("front", "back", "left", "right")):
         lg.rect(BODY[f], lambda x, y, w, h, i=i: "." if y < 8 else cloth(70 + i)(x, y, w, h))
     for i, f in enumerate(("front", "back", "left")):
         lg.rect(LEG[f], cloth(74 + i, hem=2))
     lg.rect(LEG["right"], over(cloth(77, hem=2), lambda x, y, w, h:
-            ("k" if y % 2 else ("W" if x < 3 else "b")) if 2 <= y <= 7 else None))
+            ({1: "W", 2: "w", 0: "k"}[y % 3] if x < 3 else {1: "w", 2: "b", 0: "k"}[y % 3]) if 2 <= y <= 9 else None))
     lg.rect(LEG["top"], cloth(78, hem=0))
     return hu, lg
 
@@ -304,8 +304,8 @@ def shade(x, ch_l, ch_m, ch_d):
 ICONS = {
     "voidreaper_hood": art_icon([
         "................", "......OOOO......", "....OO2222OO....", "...O22222223O...",
-        "..O2222222233O..", "..O2WWWw22233O..", ".O2WWWWWw22334O.", ".O2WXXWw2xx234O.",
-        ".O2WXXWW2xx334O.", ".O2wWWkW222334O.", ".O3kwkwk233344O.", ".O3bkbkb333444O.",
+        "..O2222222233O..", "..O2WWWw22233O..", ".O2WWWWWw22334O.", ".O2XXXXk2xx234O.",
+        ".O2wWWWb2xx334O.", ".O2wkWkb222334O.", ".O3wWWWb233344O.", ".O3bbbbk333444O.",
         "..O3OOOO3O344O..", "..O4O....O444O..", "...OO.....OOO...", "................"]),
     "voidreaper_chestplate": icon(CHEST_M, lambda x, y: (
         "X" if y == 12 else ("2" if 9 - (y // 2) <= x <= 11 - (y // 2) + 1 else (("W" if x % 2 else "w") if y % 2 else "x")))),
@@ -314,9 +314,9 @@ ICONS = {
     "voidreaper_boots": icon(BOOT_M, lambda x, y: "W" if y in (8, 12) else "D"),
     "gravewarden_hood": art_icon([
         "................", ".......OO.......", ".....OO22OO.....", "....O222222O....",
-        "...O22222223O...", "..O222OOOO233O..", "..O22OWWWWO33O..", ".O22OWWWWwbO34O.",
-        ".O2OWPPWPPwbO4O.", ".O2OWqPWqPwbO4O.", ".O3OwWWkWWbkO4O.", ".O3OkwkwkwkkO4O.",
-        "..O3OkWkWkkO44O.", "..O33OOOOOO444O.", "...OO444444OOO..", "................"]),
+        "...O22222223O...", "..O222OOOO233O..", "..O22OWWWWO33O..", ".O22OWWWWWbO34O.",
+        ".O2OXXXwXXXbO4O.", ".O2OwqwbwqwbO4O.", ".O3OwwwbwwwkO4O.", ".O3OwkwbwkwkO4O.",
+        "..O3ObbbbbkO44O.", "..O33OOOOOO444O.", "...OO444444OOO..", "................"]),
     "gravewarden_chestplate": icon(CHEST_M, lambda x, y: (
         ("W" if y % 2 else "w") if y <= 4 and (x <= 4 or x >= 11) else
         ("X" if y == 11 else (("W" if y % 2 else "k") if x - 3 == y - 5 or x - 4 == y - 5 else shade(x, "1", "2", "4"))))),
@@ -393,18 +393,18 @@ HEAD_DISPLAY = {"head": {"scale": [1.6, 1.6, 1.6]}}
 
 
 def gravewarden_hood_3d():
-    """32x32 texture: cloth (grayscale, dyed) at 0,0; skull at 16,0."""
+    """32x32 texture: cloth (grayscale, dyed) at 0,0; steel faceplate at 16,0."""
     t = Tex(32, 32)
     t.rect((0, 0, 16, 16), cloth(90, hem=0))
     t.art((16, 0, 8, 8), [
-        "WWWWWWww",
-        "WWwWWWWb",
-        "WqPWWqPb",
-        "WPPWWPPw",
-        "wWWkkWWb",
-        "WbWWWWbk",
-        "kWkWkWkk",
-        "bkwkwkbk",
+        "WWWWWWWw",
+        "WwwWWwwb",
+        "XXXwwXXX",
+        "wqXwwXqb",
+        "wwwbbwwb",
+        "wkwbbwkb",
+        "wwkwwkwb",
+        "bbbbbbbk",
     ])
     S = 2
     els = [
@@ -412,7 +412,7 @@ def gravewarden_hood_3d():
         el([3.0, 11.25, 2.75], [13.0, 13.0, 3.75], box_faces([3.0, 11.25, 2.75], [13.0, 13.0, 3.75], (2, 2), S, 1), name="rim_top"),
         el([3.0, 3.0, 2.75], [4.5, 11.25, 3.75], box_faces([3.0, 3.0, 2.75], [4.5, 11.25, 3.75], (4, 3), S, 1), name="rim_right"),
         el([11.5, 3.0, 2.75], [13.0, 11.25, 3.75], box_faces([11.5, 3.0, 2.75], [13.0, 11.25, 3.75], (8, 3), S, 1), name="rim_left"),
-        el([4, 3.25, 3.0], [12, 11.25, 3.25], {"north": {"uv": face_uv(16, 0, 8, 8, S), "texture": "#t"}}, name="skull"),
+        el([4, 3.25, 3.0], [12, 11.25, 3.25], {"north": {"uv": face_uv(16, 0, 8, 8, S), "texture": "#t"}}, name="faceplate"),
         el([6, 11.5, 12.75], [10, 13.5, 14.25], box_faces([6, 11.5, 12.75], [10, 13.5, 14.25], (5, 6), S, 1), name="hood_point"),
         el([3.25, 2.25, 7], [12.75, 3.75, 12.75], box_faces([3.25, 2.25, 7], [12.75, 3.75, 12.75], (0, 8), S, 1, skip=("north",)), name="collar"),
     ]

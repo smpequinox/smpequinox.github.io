@@ -4,8 +4,8 @@ Three armor sets plus weapons. They're built on vanilla items, so **no mods are 
 
 | Set | Helmet | Body | Weapon | Dyeable parts |
 |---|---|---|---|---|
-| **Voidreaper** | Hood with a half-skull mask (2D) | Ribcage tunic, shoulder drape, bone bracers | **Void Glaive** (3D double-bladed, +1 reach) | hood, drape, sleeves, trousers |
-| **Gravewarden** | Skull cowl with glowing eyes (**3D**) | Robe, bone pauldrons, vertebra bandolier, bone boots | **Grave Sickle** ×2 (2D, dual-wield) | cowl, robe, sleeves |
+| **Voidreaper** | Hood over a half steel faceplate (2D) | Segmented steel breastplate, shoulder drape, steel vambraces, greaves and sabatons | **Void Glaive** (3D double-bladed, +1 reach) | hood, drape, sleeves, trousers |
+| **Gravewarden** | Hooded steel visor helm (**3D**) | Robe, layered steel pauldrons, steel baldric, gauntlets, greaves and sabatons | **Grave Sickle** ×2 (2D, dual-wield) | cowl, robe, sleeves |
 | **Corsair** | Tricorn hat + bandit bandana (**3D**) | Light: open vest, bandolier, armbands, sash, cuffed boots | **Corsair's Cutlass** (2D) | bandana, feather, armbands, waist sash |
 
 Previews: `previews/` (front · side · back · re-dyed).
@@ -21,7 +21,7 @@ Previews: `previews/` (front · side · back · re-dyed).
 
 ## Dyeing
 Every piece is based on leather armor. You dye it the vanilla way (armor + dyes in a crafting grid) and wash it in a cauldron.
-Only the cloth (the sash/robe layer) takes the dye. Bone, metal and leather stay their own color.
+Only the cloth (the sash/robe layer) takes the dye. Steel and leather stay their own color.
 Undyed pieces fall back to the set's default color (purple, purple, red).
 
 ## Editing in Blockbench
