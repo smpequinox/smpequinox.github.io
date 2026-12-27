@@ -28,3 +28,12 @@ It is well known to multiply in some form of mitosis or hermaphroditism. Every p
 > "Feed me now. Hungry... hungry... you might just starve like this... you'll kill us both..." 
 
 **If any "Bottles of Leviathan" are found, or if a player has some form of encounter/sludge of it then immediately reach out to Staff for information or help.**
+
+## Known vessels
+
+Hosts that Leviathan is known to have taken.
+
+| Vessel | Status |
+| --- | --- |
+| Bell | Not recorded |
+| Haemri Shadowstep | Dead |
