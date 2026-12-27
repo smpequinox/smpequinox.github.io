@@ -6,6 +6,7 @@ status: Public
 facts:
   Titles: "Not yet recorded"
   Domain: "War and Combat"
+  Constellation: "A war banner"
   Worshipped by: "Not yet recorded"
 vassal_title: "The Arms"
 vassal_intro: "The Blade's vassals are called Arms."

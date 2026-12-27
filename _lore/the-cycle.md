@@ -6,6 +6,7 @@ status: Public
 facts:
   Titles: "The Sun Mother"
   Domain: "Life and Nature"
+  Constellation: "A wheat stalk"
   Worshipped by: "The Sun Church"
 vassal_title: "The Children"
 vassal_intro: "The Cycle's vassals are called Children."
