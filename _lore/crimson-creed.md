@@ -11,8 +11,8 @@ ranks_title: "The Red Banners"
 ranks_intro: "The only tribe of the Crimson Creed that players know of."
 # Statuses go in brackets after each name. Update them here and in the table below.
 ranks:
-  - rank: "Goblin King"
-    holders: "Goblin King (dead)"
+  - rank: "Highest rank"
+    holders: "Goblin King (dead), Khalgor the Eclipse (dead)"
   - rank: "High General"
     holders: "Nil the Red Scourge (dead)"
   - rank: "General"
@@ -24,7 +24,7 @@ ranks:
   - rank: "Strike Team Member"
     holders: "Stingus (alive)"
   - rank: "Rank unknown"
-    holders: "Khalgor the Eclipse (dead), Boblin (dead)"
+    holders: "Boblin (dead)"
 ---
 
 In 751 SR, goblins under the command of the Crimson Creed and Dominion raided Hybrigge.
@@ -34,10 +34,10 @@ In 751 SR, goblins under the command of the Crimson Creed and Dominion raided Hy
 | Name | Title | Role | Status |
 | --- | --- | --- | --- |
 | Goblin King | | Goblin King | Dead |
+| Khalgor | The Eclipse | Same rank as the Goblin King | Dead |
 | Nil | The Red Scourge | High General | Dead |
 | Skag | The War Forged | General | Imprisoned |
 | Numa | | Strike Team Leader | Dead |
 | Bolor | | Strike Team Second | Dead |
 | Stingus | | Strike Team Member | Alive |
-| Khalgor | The Eclipse | Unknown | Dead |
 | Boblin | | Unknown | Dead |
