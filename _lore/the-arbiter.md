@@ -6,6 +6,7 @@ status: Public
 facts:
   Titles: "Not yet recorded"
   Domain: "Peace and Justice"
+  Constellation: "A balanced scale"
   Worshipped by: "Path of the Arbiter"
   Blessed Justicar: "Aasim Fadel"
 vassal_title: "The 12 Marshals"

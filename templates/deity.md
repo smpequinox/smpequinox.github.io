@@ -8,6 +8,7 @@ status: Public                  # Public / Revealed / Unknown / Draft
 facts:
   Titles: "The Sun Mother, Keeper of the Dawn"
   Domain: "What the god rules over, e.g. the sun, rebirth"
+  Constellation: "The shape of its constellation, e.g. a snowflake"
   Worshipped by: "The Sun Church"
 # Optional: the god's vassal titles, drawn as a tree. tier 1 is the highest.
 # holder: a name, or "Unknown" if claimed but the name isn't revealed; leave it out if unclaimed.
