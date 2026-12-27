@@ -29,7 +29,8 @@ layout: page
   {% if page.vassal_layout == "scale" %}{% include vassal-scale.html %}{% else %}{% include vassal-tree.html %}{% endif %}
   {% endif %}
   {% if page.ranks and page.ranks.size > 0 %}
-  <h2 id="hierarchy">Hierarchy</h2>
+  <h2 id="hierarchy">{{ page.ranks_title | default: "Hierarchy" }}</h2>
+  {% if page.ranks_intro %}<p>{{ page.ranks_intro }}</p>{% endif %}
   {% include rank-tree.html %}
   {% endif %}
   {% assign body = content | strip %}
