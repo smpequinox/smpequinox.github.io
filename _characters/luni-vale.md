@@ -2,7 +2,7 @@
 title: "\"Luni\" Vale"
 type: "Player Character"
 status: "Alive"
-known_for: "Princess of Nerestel, The Ringbearer, The Painter"
+known_for: "Queen Regent of Nerestel, The Ringbearer, The Painter"
 affiliation: "Nerestel"
 race: "Iterium Elf"
 whereabouts: "Nerestel"

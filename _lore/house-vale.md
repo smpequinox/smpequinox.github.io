@@ -5,12 +5,12 @@ standing: Ruling
 direction: West
 status: Public
 facts:
-  Head of house: "Aerys Vale"
+  Head of house: "\"Luni\" Vale, Queen Regent"
   Rules: "Nation of Nerestel, Nerestel"
   Seat: "Nerestel"
 ranks:
-  - rank: "Head of House"
-    holders: "Aerys Vale"
+  - rank: "Queen Regent & Head of House"
+    holders: "\"Luni\" Vale"
   - rank: "Members"
-    holders: "\"Luni\" Vale, Archon Vale"
+    holders: "Aerys Vale, Archon Vale"
 ---
