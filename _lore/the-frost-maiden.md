@@ -11,11 +11,11 @@ facts:
 vassal_title: "The Three Orders"
 vassal_intro: "The Frost Maiden has three vassal orders. Players have found one of them so far: the Order of the Eyes, of the Hush Kingdoms."
 vassals:
-  - title: "The Order of the Eyes"
-    holder: "Hush Kingdoms"
-    tier: 1
   - title: "Undiscovered order"
     holder: "Unknown"
+    tier: 1
+  - title: "The Order of the Eyes"
+    holder: "Hush Kingdoms"
     tier: 1
   - title: "Undiscovered order"
     holder: "Unknown"
@@ -26,11 +26,11 @@ vassals:
   - title: "Second in command"
     also: "Order of the Eyes"
     holder: "Orion"
-    tier: 2
+    tier: 3
   - title: "???"
     also: "Order of the Eyes"
     holder: "Ishka"
-    tier: 2
+    tier: 4
 ---
 
 ## The Order of the Eyes
