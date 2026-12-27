@@ -30,7 +30,7 @@ vassals:
   - title: "???"
     also: "Order of the Eyes"
     holder: "Ishka"
-    tier: 3
+    tier: 4
 ---
 
 ## The Order of the Eyes
